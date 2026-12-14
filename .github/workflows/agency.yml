@@ -1,0 +1,64 @@
+name: SupportFlow V5 cloud employee
+run-name: SupportFlow task ${{ inputs.task_id }}
+on:
+  workflow_dispatch:
+    inputs:
+      task_id:
+        description: Ledger task ID
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  execute:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    defaults:
+      run:
+        working-directory: cloud
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install upstream employee kits
+        run: python install_kits.py
+      - name: Start Ollama and load model
+        run: |
+          curl -fsSL https://ollama.com/install.sh | sh
+          if ! curl -fsS http://127.0.0.1:11434/api/tags >/dev/null; then
+            nohup ollama serve > "$RUNNER_TEMP/ollama.log" 2>&1 &
+          fi
+          for i in $(seq 1 60); do
+            if curl -fsS http://127.0.0.1:11434/api/tags >/dev/null; then break; fi
+            sleep 2
+          done
+          curl -fsS http://127.0.0.1:11434/api/tags >/dev/null
+          ollama pull qwen2.5:3b
+      - name: Run selected employee and delegated tasks
+        env:
+          TASK_ID: ${{ inputs.task_id }}
+          BOSS_WEB_APP_URL: ${{ secrets.BOSS_WEB_APP_URL }}
+          WORKER_KEY: ${{ secrets.WORKER_KEY }}
+        run: python -u worker.py
+      - name: Mark initial queued task blocked on setup failure
+        if: failure()
+        env:
+          TASK_ID: ${{ inputs.task_id }}
+          BOSS_WEB_APP_URL: ${{ secrets.BOSS_WEB_APP_URL }}
+          WORKER_KEY: ${{ secrets.WORKER_KEY }}
+        run: python worker.py --block
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: task-results-and-real-installation-markers
+          path: |
+            cloud/outputs/*.md
+            cloud/proof/*.json
+          if-no-files-found: warn
+          retention-days: 14
