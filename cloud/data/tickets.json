@@ -1,0 +1,22 @@
+[
+  {
+    "id": "T-101",
+    "message": "My package has not arrived after the estimated date. What should I do?"
+  },
+  {
+    "id": "T-102",
+    "message": "I was charged twice for one order."
+  },
+  {
+    "id": "T-103",
+    "message": "I cannot reset my password; the email is not arriving."
+  },
+  {
+    "id": "T-104",
+    "message": "How do I return an unopened product?"
+  },
+  {
+    "id": "T-105",
+    "message": "I received an unexpected login notification and do not recognize it."
+  }
+]

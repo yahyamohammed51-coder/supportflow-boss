@@ -1,0 +1,7 @@
+Fictional demonstration policies — no real customer records.
+KB-01 Delivery: Ask for order ID through an approved secure channel; check tracking before promising a delivery date.
+KB-02 Billing: Suspected duplicate charges go to billing for verification. Never request full card details or guarantee refunds.
+KB-03 Account: Suggest checking spam and the official password reset page. Never request passwords or verification codes.
+KB-04 Returns: Unopened products can be reviewed for eligibility within 30 days of delivery; confirm order and condition before approval.
+KB-05 Security: Unknown logins require urgent escalation to security. Recommend resetting password through official channels and enabling MFA.
+KB-06 All replies are drafts. Human approval is required for external replies, refunds, account changes or escalations.

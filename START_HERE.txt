@@ -1,0 +1,59 @@
+SUPPORTFLOW AI V5 - BOSS COMMAND CENTER
+Mohammed Yahya | Group 4760
+
+IMPORTANT: This is a new standalone project. Do not replace V3 or its Apps Script, Google Sheet or Vercel project. Confirm lecturer approval first. Do not share any credentials publicly. Use fictional/anonymized tickets only. No external customer email or actual refunds are performed.
+
+1. EXTRACT AND UPLOAD TO GITHUB
+   Create a new PRIVATE repository named supportflow-boss-v5. Upload ALL files and folders inside this folder, preserving paths. GitHub browser may skip dot folders: create .github/workflows/agency.yml manually using the EXACT contents of the supplied file. Also preserve .gitignore and .vercelignore. Git CLI or GitHub Desktop is another option. Ensure main branch contains workflow before dispatching. Keep source private until reviewed; grant lecturer access if needed.
+
+2. NEW GOOGLE APPS SCRIPT (NO V3 CHANGES)
+   Open https://script.google.com/home/projects/create, rename SupportFlow V5 Boss Backend.
+   Paste backend/Code.gs into Code.gs, save. Select setupBoss, Run and authorize.
+   This creates a NEW spreadsheet with Tasks, Chat, Events, Email, InstallProof tabs.
+   Open Project Settings > Script Properties. Copy BOSS_PASSWORD and WORKER_KEY privately.
+   Add REPORT_EMAIL = your own report inbox. Do not put any values in source or screenshots.
+   Run installDailyTrigger once; daily status will be sent around 09:00 UTC.
+   Run dailyEmail once to verify mail delivery (test mail, not proof of three distinct days).
+   Deploy > New deployment > Web app > Execute as Me > Who has access Anyone.
+   Copy the exact https://script.google.com/macros/s/.../exec URL. The endpoint enforces long secret authentication on POST. Do not use /dev or the spreadsheet URL.
+   If editing this NEW backend later, update existing deployment to a new version (same URL).
+
+3. GITHUB ACTIONS SECRETS (NEW repository Settings > Secrets and variables > Actions)
+   BOSS_WEB_APP_URL = NEW Apps Script /exec URL
+   WORKER_KEY = NEW Apps Script WORKER_KEY property
+   The runner installs genuine upstream kits through npm and checks .installed.json markers before running Ollama.
+
+4. GITHUB FINE-GRAINED TOKEN
+   https://github.com/settings/personal-access-tokens/new
+   Only select the NEW repository. Actions permission Read and write; metadata read-only automatic.
+   Copy token privately; expiration according to your submission schedule. Revoke/rotate after grading.
+
+5. NEW VERCEL DEPLOYMENT
+   https://vercel.com/new > Import supportflow-boss-v5 > Framework Other, Root ./, no build command, static output root.
+   Environment variables (Production, optionally Preview):
+       BOSS_WEB_APP_URL = NEW Apps Script /exec URL
+       GITHUB_REPO = your GitHub owner/supportflow-boss-v5
+       GH_ACTIONS_TOKEN = fine-grained GitHub token
+       GITHUB_REF = main (optional; change if default branch differs)
+   Deploy. After editing variables, redeploy. No local computer needed for regular execution.
+   Open the deployed page. Username boss, password = BOSS_PASSWORD from Script Properties.
+   Do not confuse this with WORKER_KEY. Share test login privately with lecturer, rotate after grading.
+
+6. VERIFY LIVE DEMO
+   Assign a fictional task to Project Manager, then one to Response Writer, using a title, description, priority and deadline. Verify queued state immediately, then GitHub Actions run, In Progress and Completed or Blocked. Setup/model downloads can take time. If GitHub dispatch fails, task remains queued: fix variables or token, open task details and Retry / launch. A runner interruption may leave In Progress; retry is available after a two-hour recovery window. Never treat a queued job as completed.
+   Run all 8 AI employees starts a fictional support case. PM creates seven specialist tasks and each performs real inference. PM plans before specialists; separate PM audit task can be assigned after completion. Actual results and errors are persisted. Each role uses upstream kit guidance plus custom Python/Ollama orchestration, not the full native harness.
+   Inspect Task Board filters and details, Employees, Reports, CSV, History and Integrations.
+   For a completed task with ticket ID, confirm Open/Resolved/Escalated in details ONLY after human review. These KPIs are not inferred from drafting a reply.
+   Ask PM: How many tasks are currently running? Which tasks are blocked, and why? Which employee completed the most tasks this week? How many tickets were received, resolved and escalated today?
+   Ask the original sales/posts examples: the chat correctly says those metrics are not tracked by this agency.
+   Ask PM: Assign a new task to Response Writer: prepare three customer response templates, due tomorrow.
+   Chat is a bounded natural-language ledger query/assignment interface, not an unrestricted LLM chat. It stores chat history and returns a supported-intent message for unknown questions. Dates are UTC. Supported assignment form: Assign a new task to [employee]: [description], due [today/tomorrow/YYYY-MM-DD].
+   Check Google Sheet task rows, output links and email delivery. Share ledger only as view access with lecturer, not broadly public.
+
+7. REAL INSTALLATION PROOF
+   After first actual cloud run, download GitHub Actions artifact task-results-and-real-installation-markers. Review markers for secrets/private paths. Add sanitized copies of genuine .installed.json to your repository under installation-proof/EMP-01/.installed.json etc. Do not create fake markers. The submitted source contains role configuration and installer, not pre-fabricated markers. Installation proof is also stored in the Sheet. Actual cloud artifacts may be retained only 14 days; download for submission.
+
+8. SUBMISSION
+   docs includes proposal (not approved until lecturer confirms), two-page plan, PPT (replace/add live screenshots and actual outcomes), evidence checklist and 8-15 minute script. Record genuine terminal logs/file artifacts from GitHub Actions, sign-in, two assignments, statuses, Sheet, inbox, reports, PM chat, employee chat. Collect 3 actual DAILY emails on DIFFERENT days; never fabricate. Keep hosted link active until grading. Use private access or sanitized data. Existing V3 results are separate from V5.
+
+LIMITATIONS: New V5 has no deployment credentials bundled, no actual cloud run performed in ChatGPT. GitHub Actions quota, queue delays, model downloads, Google Apps Script limits and Vercel limits apply. Chat is deterministic and bounded to real-data intents, not general conversation. Reports daily/weekly cohort by created date; employee completed output counts by completion date. Ticket outcomes explicitly confirmed. No external CRM, live refunds or real customer messaging. Browser GUI verification was blocked by environment policy; run acceptance tests on deployment. Mock backend and API tests pass. The simple Sheet architecture is intended for a small academic prototype, not production multi-tenant use.

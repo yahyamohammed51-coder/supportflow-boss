@@ -1,0 +1,1 @@
+{"name":"supportflow-boss-v5","version":"5.0.0","type":"module","private":true,"scripts":{"test":"node tests/backend_mock.cjs && node tests/api_test.mjs"}}

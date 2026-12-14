@@ -1,0 +1,15 @@
+SUPPORTFLOW V5 — SUBMISSION CHECKLIST (actual evidence only)
+[ ] Lecturer-approved proposal (attach approval; draft is not approval)
+[ ] Agency plan (2 pages) and workflow diagram
+[ ] Live Boss Command Center URL: ______________________________
+[ ] Test username boss; password supplied privately to lecturer (do not commit)
+[ ] Live view-only Google Sheet link: ____________________________
+[ ] Daily email #1 date: ___________ actual inbox screenshot
+[ ] Daily email #2 date: ___________ actual inbox screenshot
+[ ] Daily email #3 date: ___________ actual inbox screenshot
+[ ] GitHub repository: _________________________________________
+[ ] Genuine .installed.json files from successful workflow, reviewed for secrets
+[ ] Actual cloud execution and report screenshots
+[ ] 8-15 minute screen recording URL: ___________________________
+[ ] PPT updated with genuine V5 screenshots, actual outcomes and challenges
+[ ] Hosted link remains working until grades are published

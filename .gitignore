@@ -1,0 +1,6 @@
+.env*
+.vercel/
+cloud/employees/
+cloud/outputs/
+cloud/proof/
+__pycache__/
